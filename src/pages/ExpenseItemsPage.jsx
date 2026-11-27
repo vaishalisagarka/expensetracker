@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import "../styles/ExpenseItemsPage.css"
+import { useTheme } from "../context/ThemeContext";
 
 const API_URL = "https://dummyjson.com/products";
 const ITEMS_PER_PAGE=6;
 
 function ExpenseItemsPage() {
+    const {theme} = useTheme();
 
     const [products,setProducts] = useState([]);
     const [loading,setLoading] = useState(true);
@@ -44,7 +46,8 @@ function ExpenseItemsPage() {
     );
     
   return (
-    <main className="expense-items">
+    
+    <main className={`expense-items ${theme}`}>
         <header className="items-header">
             <h1>Expense Items</h1>
             <span>Browse items and their prices from the API.</span>

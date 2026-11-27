@@ -3,7 +3,25 @@
     margin: 50px auto;
     padding: 0 15px;
     font-family: "Segoe UI",'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
 }
+
+
+
+.details-card.dark,
+.details-card.dark span,
+.details-card.dark strong{
+    background-color: #374151;
+    color: #ffffff;
+}
+
+.expense-details.dark,
+.expense-details.dark h1,
+.expense-details.dark p{
+    background-color: #374151;
+    color: #ffffff;
+}
+
 
 .expense-details h1{
     text-align: center;

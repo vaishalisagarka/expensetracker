@@ -8,6 +8,13 @@
     z-index: 1000;
 }
 
+
+
+.form-box.dark{
+    background-color: #374151;
+    color: #ffffff;
+}
+
 .form-box{
     position: fixed;
     top: 50%;

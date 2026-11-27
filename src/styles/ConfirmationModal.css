@@ -12,6 +12,14 @@
     z-index: 1000;
 }
 
+.confirmation-overlay.dark,
+.confirmation-modal.dark,
+.confirmation-modal.dark h2,
+.confirmation-modal.dark p{
+    background-color: #374151;
+    color: #ffffff;
+}
+
 .confirmation-modal{
     width: 100%;
     max-width: 380px;

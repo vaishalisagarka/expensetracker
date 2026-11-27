@@ -2,6 +2,7 @@ import '../styles/Navbar.css';
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { FaMoon, FaSun } from "react-icons/fa";
+import { toast } from 'react-toastify';
 
 export default function Navbar(){
     const {theme,toggleTheme} = useTheme();
@@ -9,8 +10,11 @@ export default function Navbar(){
     const navigate = useNavigate();
     const logout = () => {
         localStorage.removeItem('user');
+        toast.success("user logged out");
         navigate('/login');
+        
     };
+    
 
         return(
         <div className="main-container">
@@ -41,9 +45,9 @@ export default function Navbar(){
 
                     </button>
 
-                    <a href="" className="links logout-btn" onClick={logout}>
+                    <button className="links logout-btn" onClick={logout}>
                         Logout
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>

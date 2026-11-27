@@ -2,8 +2,11 @@ import '../styles/ExpenseForm.css'
 import { useState } from 'react';
 import {v4 as uuidv4} from "uuid";
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
+import { toast } from 'react-toastify';
 
 export default function ExpenseForm(){
+     const { theme } = useTheme();
     const navigate=useNavigate();
     const [formData,setFormData] = useState({
         amount:"",
@@ -52,11 +55,12 @@ export default function ExpenseForm(){
         const expenses=JSON.parse(localStorage.getItem('expenses') || '[]');
         const newExpense = {...formData,id:uuidv4()};
         localStorage.setItem('expenses',JSON.stringify([...expenses,newExpense]));
+        toast.success("Expense Added Successfully");
         console.log("Expense Added Successfully",newExpense);
         navigate("/");
     }
     return(
-        <div className="expenseform">
+        <div className={`expenseform ${theme}`}>
 
             <form onSubmit={handleSubmit}>
                 <h1>Expense Form</h1>

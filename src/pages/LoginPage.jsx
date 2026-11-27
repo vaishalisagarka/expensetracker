@@ -3,6 +3,7 @@ import "../styles/LoginPage.css";
 import { useState } from "react";
 import logo from "../assets/image.png"
 import { FaWallet } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 function LoginPage() {
     const navigate = useNavigate();
@@ -47,6 +48,7 @@ function LoginPage() {
         }
 
         localStorage.setItem("user",JSON.stringify(formData));
+        toast.success("user login successfully!");
         navigate("/");
     };
 

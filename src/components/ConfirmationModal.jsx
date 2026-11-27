@@ -1,7 +1,11 @@
 
+
 import '../styles/ConfirmationModal.css'
+import { useTheme } from "../context/ThemeContext";
+
 
 function ConfirmationModal({
+    
     title="Confirm Action",
     message,
     confirmText="Confirm",
@@ -9,11 +13,14 @@ function ConfirmationModal({
     onConfirm,
     onCancel,
 }) {
+    
+    const { theme } = useTheme ();
+    
 
   return (
-    <div className="confirmation-overlay" onClick={onCancel}>
+    <div className={`confirmation-overlay ${theme}`} onClick={onCancel}>
         <div 
-            className="confirmation-modal"
+            className={`confirmation-modal ${theme}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="confirmation-title"
@@ -33,6 +40,7 @@ function ConfirmationModal({
       
     </div>
   )
+
 }
 
 export default ConfirmationModal

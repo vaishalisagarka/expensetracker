@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react"
 import "../styles/EditModel.css"
+import { useTheme } from "../context/ThemeContext";
+import { toast } from "react-toastify";
 
 function EditModel({editId,onClose,onUpdate}) {
+    const {theme} = useTheme();
     const [formData,setFormData]=useState({
         id:editId,
         amount:null,
@@ -36,13 +39,14 @@ function EditModel({editId,onClose,onUpdate}) {
     );
 
     localStorage.setItem("expenses",JSON.stringify(updatedExpenses));
+    toast.success("expense updated successfully");
     onUpdate();
     onClose();
     };
 
   return (
     <div className="model">
-        <div className="form-box">
+        <div className={`form-box ${theme}` }>
             <form onSubmit={handleUpdate}>
                 <h1>Edit Expense</h1>
 
