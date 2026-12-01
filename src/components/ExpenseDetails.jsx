@@ -17,17 +17,17 @@ function ExpenseDetails() {
     },[id]);
 
   return (
-    
+    <div className={`details ${theme}`}>
     <div className={`expense-details ${theme}`}>
         <h1>Expense Details</h1>
-            <div className="details-card">
+            <div className={`details-card ${theme}`}>
                 <p><strong>Amount:</strong> ₹{expense?.amount}</p>
                 <p><strong>Description:</strong> {expense?.description}</p>
                 <p><strong>Date:</strong> {expense?.date}</p>
                 <p><strong>Category:</strong> {expense?.category}</p>
             </div>
     </div>
-    
+    </div>
    
     
   )

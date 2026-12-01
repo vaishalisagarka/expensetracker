@@ -1,8 +1,5 @@
-
-
 import '../styles/ConfirmationModal.css'
 import { useTheme } from "../context/ThemeContext";
-
 
 function ConfirmationModal({
     
