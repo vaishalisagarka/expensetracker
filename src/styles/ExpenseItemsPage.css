@@ -416,6 +416,16 @@
     border-color: #596575;
 }
 
+.item-form .item-form-error{
+    margin-top: -6px;
+    color: #d80000;
+    font-size: 12px;
+}
+
+.item-form[aria-invalid="true"]{
+    border-color: #d80000;
+}
+
 @media (max-width: 600px){
     .expense-items{
         padding: 30px 5% 48px;
