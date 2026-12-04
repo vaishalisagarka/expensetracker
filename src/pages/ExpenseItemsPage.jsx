@@ -3,6 +3,7 @@ import "../styles/ExpenseItemsPage.css"
 import { useTheme } from "../context/ThemeContext";
 import { FaPlus } from "react-icons/fa";
 import { FaXmark } from "react-icons/fa6";
+import SimpleBackdrop from "../components/SimpleBackdrop";
 
 const API_URL = "https://dummyjson.com/products";
 const ITEMS_PER_PAGE=6;
@@ -12,6 +13,7 @@ const initialFormData = {
     type:"",
     title:"",
     description:"",
+    image:"",
 };
 
 const validateForm = ({amount,type,title}) => {
@@ -51,6 +53,8 @@ function ExpenseItemsPage() {
     };
 
     const fetchProducts = async () => {
+        setLoading(true);
+
         try{
             const response = await fetch(API_URL);
 
@@ -63,7 +67,10 @@ function ExpenseItemsPage() {
         }catch(fetchError){
             console.log(fetchError.message);
         }finally{
-            setLoading(false);
+            setTimeout(() => {
+                setLoading(false);
+            }, 1000);
+            
         }
     };
 
@@ -73,6 +80,21 @@ function ExpenseItemsPage() {
         setFormErrors((currentErrors) => ({...currentErrors,[name]:""}));
     };
 
+    const handleImageChange = (event) => {
+        const file = event.target.files[0];
+        if(!file){
+            return;
+        }
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            setFormData((currentData) => ({
+                ...currentData,
+                image: reader.result,
+            }));
+        };
+        reader.readAsDataURL(file);
+    };
+
     const handleSubmit = async (event) => {
         event.preventDefault();
         const validationErrors = validateForm(formData);
@@ -80,6 +102,7 @@ function ExpenseItemsPage() {
         if(Object.keys(validationErrors).length > 0){
             return;
         }
+        setLoading(true);
         try{
             const response = await fetch(`${API_URL}/add`,{
                 method: "POST",
@@ -99,14 +122,20 @@ function ExpenseItemsPage() {
             }
 
             const newProduct = await response.json();
-            setProducts((currentProducts) => [newProduct, ...currentProducts]);
+            setProducts((currentProducts) => [
+                {...newProduct, image: newProduct.image || formData.image},
+                 ...currentProducts,
+                ]);
             setCurrentPage(1);
             setFormData(initialFormData);
             setFormErrors({});
             setIsAddFormOpen(false);
         }catch (requestError){
             console.log(requestError);
-        }        
+        }   
+        finally{
+            setLoading(false);
+        }     
     };
 
     useEffect(() => {
@@ -127,6 +156,8 @@ function ExpenseItemsPage() {
     
   return (
     
+    <>
+    <SimpleBackdrop open={loading} />
     <main className={`expense-items ${theme}`}>
         <header className="items-header">
             <div className="items-heading">
@@ -239,6 +270,21 @@ function ExpenseItemsPage() {
                 value={formData.description}
                 onChange={handleChange}/>
 
+                <label htmlFor="item-image">Image</label>
+                <input
+                id="item-image"
+                name="image"
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                />
+                {formData.image && (
+                    <img
+                    className="image-preview"
+                    src={formData.image}
+                    alt="Selected expense item"
+                    />
+                )}
                 <div className="item-form-actions">
                     <button
                     type="button"
@@ -259,6 +305,12 @@ function ExpenseItemsPage() {
                 <section className="items-grid">
                     {visibleProducts.map((product) => (
                         <article className="item-card" key={product.id}>
+                            {product.image && (
+                                <img
+                                className="item-card-image"
+                                src={product.image}
+                                alt={product.title}/>
+                            )}
                             <div className="item-card-top">
                                 <span>{product.category}</span>
                                 <strong>${product.price}</strong>
@@ -285,6 +337,7 @@ function ExpenseItemsPage() {
                 </div>
             )}
     </main>
+    </>
     
   )
 }
